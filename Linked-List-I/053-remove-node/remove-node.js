@@ -5,16 +5,15 @@ class Node {
   }
 }
 
-//O(n) time and O(1) space
+//O(n) time, O(1) space
 const removeNode = (head, targetVal) => {
+  if (head.val === targetVal) return head.next;
   let current = head;
   let prev = null;
 
-  if (head.val === targetVal) return head.next;
-
   while (current !== null) {
     if (current.val === targetVal) {
-      prev.next = current?.next;
+      prev.next = current.next;
       break;
     }
     prev = current;
@@ -23,6 +22,7 @@ const removeNode = (head, targetVal) => {
 
   return head;
 };
+
 
 module.exports = {
   removeNode,
