@@ -6,13 +6,12 @@ class Node {
   }
 }
 
-//O(n) time and O(n) space
+// O(n) time and O(n) space
 const treeValueCount = (root, target) => {
   if (root === null) return 0;
-
-  return (root.val === target ? 1 : 0 ) + treeValueCount(root.right, target) + treeValueCount(root.left, target);
+  const match = root.val === target ? 1 : 0;
+  return match + treeValueCount(root.right, target) + treeValueCount(root.left, target);
 };
-
 
 module.exports = {
   treeValueCount,
