@@ -1,29 +1,32 @@
-// class Node {
-//   constructor(val) {
-//     this.val = val;
-//     this.left = null;
-//     this.right = null;
-//   }
-// }
+class Node {
+  constructor(val) {
+    this.val = val;
+    this.left = null;
+    this.right = null;
+  }
+}
 
-// O(n) time and O(1) space where n is the number of nodes
-const howHigh = (node) => {
-  if (node === null) return 0;
-  if (node.right === null && node.left === null) return 0;
-  const leftSum = 1 + howHigh(node.left);
-  const rightSum = 1 + howHigh(node.right);
-  return Math.max(leftSum, rightSum);
+//O(n) time and O(n) space
+const howHigh = (root) => {
+  const queue = [ [root, 0] ];
+  let count = 0;
+
+  let head = 0;
+  while (head < queue.length) {
+    const [currNode, currCount] = queue[head++];
+    if (currNode.right) {
+      queue.push([ currNode.right, currCount + 1 ]);
+    }
+    if (currNode.left) {
+      queue.push([ currNode.left, currCount + 1 ]);
+    }
+    count = currCount;
+  }
+
+  return count;
 };
+
 
 module.exports = {
   howHigh,
 };
-
-
-//      a
-//    /   \
-//   b     c
-//  / \     \
-// d   e     f
-
-// howHigh(a); // -> 2
