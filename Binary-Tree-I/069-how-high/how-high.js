@@ -8,22 +8,8 @@ class Node {
 
 //O(n) time and O(n) space
 const howHigh = (root) => {
-  const queue = [ [root, 0] ];
-  let count = 0;
-
-  let head = 0;
-  while (head < queue.length) {
-    const [currNode, currCount] = queue[head++];
-    if (currNode.right) {
-      queue.push([ currNode.right, currCount + 1 ]);
-    }
-    if (currNode.left) {
-      queue.push([ currNode.left, currCount + 1 ]);
-    }
-    count = currCount;
-  }
-
-  return count;
+  if (root === null) return -1;
+  return 1 + Math.max(howHigh(root.right), howHigh(root.left));
 };
 
 
