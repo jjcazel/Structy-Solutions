@@ -139,7 +139,6 @@ const edges = [
 undirectedPath(edges, 'r', 'b'); // -> false
 ```
 
-
 #### test_09:
 
 ```js
@@ -150,4 +149,15 @@ const edges = [
 ];
 
 undirectedPath(edges, 'r', 't'); // -> true
+```
+
+#### test_10:
+
+```js
+const edges = [
+  ['a', 'c'],
+  ['c', 'd'],
+];
+
+undirectedPath(edges, 'b', 'b'); // -> true
 ```
