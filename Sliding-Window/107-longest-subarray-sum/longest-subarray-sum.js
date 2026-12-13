@@ -11,7 +11,11 @@ const longestSubarraySum = (nums, targetSum) => {
     if (currSum === targetSum) {
       let currLength = end - start;
       maxLength = Math.max(maxLength, currLength);
-      currSum += nums[end];
+      if (end < nums.length) {
+        currSum += nums[end];
+      } else {
+        break;
+      }
       end++;
     } else if (currSum > targetSum) {
       currSum -= nums[start];
@@ -24,8 +28,6 @@ const longestSubarraySum = (nums, targetSum) => {
 
   return maxLength;
 };
-
-console.log(longestSubarraySum([1, 5, 2, 4, 9, 2], 11));
 
 
 module.exports = {
