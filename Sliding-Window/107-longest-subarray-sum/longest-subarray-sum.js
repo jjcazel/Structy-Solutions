@@ -1,32 +1,24 @@
 
 // O(n) time and O(1) space
 const longestSubarraySum = (nums, targetSum) => {
-  let maxLength = -1;
+  let longest = -1;
 
-  let currSum = nums[0];
+  let currSum = 0;
   let start = 0;
-  let end = 1;
-  
-  while (start <= end && end <= nums.length) {
-    if (currSum === targetSum) {
-      let currLength = end - start;
-      maxLength = Math.max(maxLength, currLength);
-      if (end < nums.length) {
-        currSum += nums[end];
-      } else {
-        break;
-      }
-      end++;
-    } else if (currSum > targetSum) {
+
+  for (let end = 0; end < nums.length; end++) {
+    currSum += nums[end];
+    while (currSum > targetSum) {
       currSum -= nums[start];
       start++;
-    } else {
-      currSum += nums[end];
-      end++;
+    }
+
+    if (currSum === targetSum) {
+      longest = Math.max(longest, end - start + 1);
     }
   }
 
-  return maxLength;
+  return longest;
 };
 
 
