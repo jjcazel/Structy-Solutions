@@ -1,39 +1,45 @@
-//O(nk) time and O(k) space, where n = length of s and k = length of anagram
+
+//O(nk) time and O(n) space
 const countSubstringAnagrams = (s, anagram) => {
   const k = anagram.length;
-  const windowMap = {};
-  const anagramMap = {};
-
-  for (let i = 0; i < k; i++){
-    if (!(s[i] in windowMap)) {
-      windowMap[s[i]] = 0;
-    }
-    if (!(anagram[i] in anagramMap)) {
-      anagramMap[anagram[i]] = 0;
-    }
-    anagramMap[anagram[i]]++;
-    windowMap[s[i]]++;
-  }
-
   let count = 0;
-  if (isEqual(windowMap, anagramMap)) count++;
+  const windowChars = buildCounts(s, k);
+  const anagramChars = buildCounts(anagram, k);
+
+  if (isEqual(windowChars, anagramChars)) count++;
 
   for (let i = 0; i < s.length - k; i++) {
-    windowMap[s[i]]--;
-    if (!(s[i +k] in windowMap)) {
-      windowMap[s[i + k]] = 0;
+    windowChars[s[i]]--;
+    if (windowChars[s[i]] === 0) {
+      delete windowChars[s[i]];
     }
-    windowMap[s[i + k]]++;
-    if (isEqual(windowMap, anagramMap)) count++;
+    if (!(s[i + k] in windowChars)) {
+      windowChars[s[i + k]] = 0;
+    }
+    windowChars[s[i + k]]++;
+    if (isEqual(windowChars, anagramChars)) count++;
   }
 
   return count;
 };
 
-const isEqual = (mapA, mapB) => {
-  
-  for (let char in mapB) {
-    if (mapB[char] !== mapA[char]) return false;
+const buildCounts = (str, length) => {
+  const counts = {}
+  for (let i = 0; i < length; i++) {
+    if (!(str[i] in counts)) {
+      counts[str[i]] = 0;
+    }
+    counts[str[i]]++;
+  }
+
+  return counts;
+}
+
+const isEqual = (hashA, hashB) => {
+  for (let key in hashA) {
+    if (hashB[key] !== hashA[key]) {
+      return false;
+    }
   }
 
   return true;
