@@ -1,24 +1,26 @@
 
-// O(n) time and O(n) space 
+// O(e) time and O(n) space e = edges, n = nodes
 const hasCycle = (graph) => {
   const visited = new Set();
   const visiting = new Set();
 
   for (let node in graph) {
-    if (detectCycle(node, graph, visited, visiting) === true) return true;
+    if (explore(node, graph, visiting, visited) === true) return true;
   }
 
   return false;
 };
 
-const detectCycle = (node, graph, visited, visiting) => {
+const explore = (node, graph, visiting, visited) => {
+  if (visiting.has(node)) {
+    return true;
+  }
   if (visited.has(node)) return false;
 
-  if (visiting.has(node)) return true;
   visiting.add(node);
   
   for (let neighbor of graph[node]) {
-    if (detectCycle(neighbor, graph, visited, visiting) === true) return true;
+    if (explore(neighbor, graph, visiting, visited) === true) return true;
   }
 
   visiting.delete(node);
@@ -27,12 +29,26 @@ const detectCycle = (node, graph, visited, visiting) => {
   return false;
 }
 
+// hasCycle({
+//   a: ["b", "c"],
+//   b: ["c"],
+//   c: ["d"],
+//   d: [],
+// }); // -> false
 
-// OUTPUT: boolean, does graph have hasCycle
-// RULES: directed graph
-// INPUT: adjacency list
-// CONSTRAINTS: none
-// APPROACH: use two sets (grey and black) to manage iterations through the graph. One set will track what is being visited in each path traversal (grey). The other set will track what has been visited ever (black). Make sure to remove the node from the set on the current path and move it to the black set when done with that traversal. This will keep us from visiting previously visited nodes more than once. If we see the same node twice in one traversal return true otherwise return false. Do this recursively with a helper function.
+// visited = {'d', 'c', 'b', 'a'}
+// visiting = {}
+
+// RETURN: boolean if has hasCycle
+// RULES: 
+// INPUT: adjcency list
+// CONSTRAINTS: 
+// APPROACH: use twos sets. Set 1: for nodes we'e visited overall. Set 2: nodes seen in current traversal
+// three states: visited, visiting, haven't visited
+
+
+
+
 
 module.exports = {
   hasCycle,
