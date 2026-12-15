@@ -1,32 +1,43 @@
-//O(nk) time and O(nk) space n = string and k = anagram
-const hasSubstringAnagram = (s, anagram) => {
-  const n = anagram.length;
 
-  for (let i = 0; i < s.length; i++) {
-    const substring = s.slice(i, i + n);
-    if (isAnagram(substring, anagram) === true) return true;
+//O(nk) time and O(k) space
+const hasSubstringAnagram = (s, anagram) => {
+  const k = anagram.length;
+  const windowSet = new Set();
+  const anagramSet = new Set(anagram);
+
+  for (let i = 0; i < k; i++) {
+    windowSet.add(s[i]);
+  }
+
+  if (isEqual(windowSet, anagramSet)) return true;
+
+  for (let i = 0; i < s.length - k; i++) {
+    windowSet.delete(s[i]);
+    windowSet.add(s[i + k]);
+
+    if (isEqual(windowSet, anagramSet)) return true;
   }
 
   return false;
 };
 
-const isAnagram = (substring, anagram) => {
-  const letters = new Set(substring);
-  if (substring.length !== anagram.length) return false;
-  for (let char of anagram) {
-    if (!letters.has(char)) {
-      return false;
-    }
+const isEqual = (setA, setB) => {
+  if (setA.size !== setB.size) return false;
+
+  for (let item of setA) {
+    if (!setB.has(item)) return false;
   }
 
-  return true; 
+  return true;
 }
 
-// RESULT: boolean if there is a substring anagram
-// RULES: no dups, anagram must be the length of the string or shorter
-// INPUT: string and anagram
-// CONSTRAINT: no dups, anagram length
-// Since there is a fixed length of the anagram, go through the string looking at lengths of this width and checking if it is ananagram of the input anagram in a helper function
+console.log(hasSubstringAnagram("southernly", "nerlysouth"));
+
+// 1. keep a window set and an anagram set
+//   1a. compare them for equality
+// 2. loop through the rest of the string adding one new charand removing one from each side of the window to move the window along
+//   2a. Compare both sets at each step to see if the sets match, if they do return true because there is a matching substring that matches the anagram
+// 3. If you get through the whole loop w/o finding a matching substring, return false
 
 module.exports = {
   hasSubstringAnagram,
