@@ -1,13 +1,13 @@
 
-// O(n) time and O(1) space
+//O(n) time and O(1) space
 const longestSubarraySum = (nums, targetSum) => {
-  let longest = -1;
+  let longest = -1; // 3
+  let start = 0; // 4
+  let currSum = 0; // 11
 
-  let currSum = 0;
-  let start = 0;
-
-  for (let end = 0; end < nums.length; end++) {
+  for (let end = 0; end < nums.length; end++) { // end = 5
     currSum += nums[end];
+
     while (currSum > targetSum) {
       currSum -= nums[start];
       start++;
