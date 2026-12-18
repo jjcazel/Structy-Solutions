@@ -1,21 +1,22 @@
 
 //O(n) time and O(k) space, where n = length of the string and k = most num of keys in hash at once
 const countSubstringAtMostKDistinct = (s, k) => {
-  const windowCount = {};
+  const windowCount = new Map();
   let start = 0;
   let substringCount = 0;
 
   for (let end = 0; end < s.length; end++) {
     const leadingChar = s[end];
-    if (!(leadingChar in windowCount)) {
-      windowCount[leadingChar] = 0;
+    if (!windowCount.has(leadingChar)) {
+      windowCount.set(leadingChar, 0);
     }
-    windowCount[leadingChar]++;
+    windowCount.set(leadingChar, windowCount.get(leadingChar) + 1);
 
-    while (Object.keys(windowCount).length > k) {
-      windowCount[s[start]]--;
-      if (windowCount[s[start]] === 0) {
-        delete windowCount[s[start]];
+    while (windowCount.size > k) {
+      const trailingChar = s[start];
+      windowCount.set(trailingChar, windowCount.get(leadingChar) - 1);
+      if (windowCount.get(trailingChar) === 0) {
+        windowCount.delete(trailingChar);
       }
       start++;
     }
