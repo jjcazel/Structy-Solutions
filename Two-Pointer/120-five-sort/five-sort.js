@@ -22,7 +22,6 @@ const fiveSort = (nums) => {
   return nums;
 };
 
-console.log(fiveSort([1, 2, 5]));
 
 module.exports = {
   fiveSort,
