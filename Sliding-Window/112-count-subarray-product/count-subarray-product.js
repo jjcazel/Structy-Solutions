@@ -1,26 +1,23 @@
 
-//O(n) time and O(1) space
+//O(n) time and O(1) space where n is the length of nums
 const countSubarrayProduct = (nums, targetProduct) => {
-  let subarrayCount = 0; // 11
-  let currProd = 1; // 16
-  let start = 0; // 2
+  let product = 1;
+  let start = 0;
+  let count = 0;
 
-  for (let end = 0; end < nums.length; end++) { // end = 4
-    currProd *= nums[end];
+  for (let end = 0; end < nums.length; end++) {
+    product *= nums[end];
 
-    while (currProd >= targetProduct && start <= end) {
-      currProd /= nums[start];
+    while (product >= targetProduct && start <= end) {
+      product /= nums[start];
       start++;
     }
 
-    subarrayCount += end - start + 1;
+    count += end - start + 1;
   }
 
-  return subarrayCount;
+  return count;
 };
-
-console.log(countSubarrayProduct([1, 2, 3, 4, 5, 6], 20));
-
 
 
 module.exports = {
