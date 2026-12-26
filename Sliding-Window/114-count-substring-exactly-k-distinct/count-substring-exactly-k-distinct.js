@@ -1,41 +1,35 @@
-
-//O(n) time and O(k) space, were n = length of s and k = the number of unique chars
+//
 const countSubstringExactlyKDistinct = (s, k) => {
-  return atMost(s, k) - atMost(s, k - 1);
+  return countAtMost(s, k) - countAtMost(s, k - 1);
 };
 
-const atMost = (s, k) => {
-  let windowCount = {};
-  let start = 0; 
-  let uniqueNums = 0; 
-  let uniqueSubstringCount = 0; 
+const countAtMost = (s, k) => {
+  let start = 0;
+  const windowCounts = {};
+  let count = 0;
 
-  for (let end = 0; end < s.length; end++) { 
-    const leadingChar = s[end];
-    if (!(leadingChar in windowCount)) {
-      windowCount[leadingChar] = 0;
-      uniqueNums++;
+  for (let end = 0; end < s.length; end++) {
+    let leadingChar = s[end];
+    if (!(leadingChar in windowCounts)) {
+      windowCounts[leadingChar] = 0;
     }
-    windowCount[leadingChar]++;
+    windowCounts[leadingChar]++;
 
-    while (uniqueNums > k) {
-      const trailingChar = s[start];
-      windowCount[trailingChar]--;
-      if (windowCount[trailingChar] === 0) {
-        delete windowCount[trailingChar];
-        uniqueNums--;
+    while (Object.keys(windowCounts).length > k) {
+      windowCounts[s[start]]--;
+      if (windowCounts[s[start]] === 0) {
+        delete windowCounts[s[start]];
       }
       start++;
     }
 
-    uniqueSubstringCount += end - start + 1;
-
+    count += end - start + 1;
   }
 
-  return uniqueSubstringCount;
+  return count;
 }
 
-
+console.log(countSubstringExactlyKDistinct("abacd", 3));
 
 module.exports = {
   countSubstringExactlyKDistinct,
