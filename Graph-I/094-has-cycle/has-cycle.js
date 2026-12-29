@@ -1,54 +1,52 @@
 
-// O(e) time and O(n) space e = edges, n = nodes
+//O(n) time and O(n) space where n is the number of nodes
 const hasCycle = (graph) => {
   const visited = new Set();
-  const visiting = new Set();
-
   for (let node in graph) {
-    if (explore(node, graph, visiting, visited) === true) return true;
+    if (cycleDetect(node, graph, visited, new Set()) === true) return true;
   }
 
   return false;
 };
 
-const explore = (node, graph, visiting, visited) => {
-  if (visiting.has(node)) {
-    return true;
-  }
-  if (visited.has(node)) return false;
-
+const cycleDetect = (node, graph, visited, visiting) => {
+  if (visited.has(node)) return;
+  if (visiting.has(node)) return true;
   visiting.add(node);
-  
+
   for (let neighbor of graph[node]) {
-    if (explore(neighbor, graph, visiting, visited) === true) return true;
+    if (cycleDetect(neighbor, graph, visited, visiting) === true) return true;
   }
 
   visiting.delete(node);
   visited.add(node);
-  
+
   return false;
 }
 
-// hasCycle({
-//   a: ["b", "c"],
-//   b: ["c"],
-//   c: ["d"],
-//   d: [],
-// }); // -> false
+/**
 
-// visited = {'d', 'c', 'b', 'a'}
-// visiting = {}
+{
+  a: ["b", "c"],
+  b: ["c"],
+  c: ["d"],
+  d: [],
+}
 
-// RETURN: boolean if has hasCycle
-// RULES: 
-// INPUT: adjcency list
-// CONSTRAINTS: 
-// APPROACH: use twos sets. Set 1: for nodes we'e visited overall. Set 2: nodes seen in current traversal
-// three states: visited, visiting, haven't visited
+node = a
+visiting = {c,   } = return false
+visited = {a, b, c, d}
 
+if visited has node return 
+if visiting has node return true
+add to visiting 
+loop through each neighbor calling the recursive call with the neighbor
+outside the loop we move it from visiting to visited 
+return false only outside the helper recursive function
+All recursion happens in the helper function
 
-
-
+O(n) time and O(2n) space
+**/
 
 module.exports = {
   hasCycle,
