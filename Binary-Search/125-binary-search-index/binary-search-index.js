@@ -1,9 +1,9 @@
 
 //O(log(n)) time and O(1) space
 const binarySearchIndex = (nums, target) => {
+  if (nums.length === 0) return 0;
   let low = 0;
   let high = nums.length - 1;
-  let finalMid;
 
   while (low <= high) {
     let mid = Math.floor((low + high) / 2);
@@ -14,14 +14,9 @@ const binarySearchIndex = (nums, target) => {
     } else {
       low = mid + 1;
     }
-    finalMid = mid;
   }
 
-  if (nums[finalMid] < target) {
-    return finalMid + 1;
-  } else {
-    return finalMid;
-  }
+  return low;
 };
 
 /**
@@ -37,6 +32,8 @@ target = 27
 Do a binary search as usual if target is found return it's index.
 Otherwise, you need to compare the element at where the mid pointer ended up and rture n
 **/
+
+console.log(binarySearchIndex([0, 6, 8, 12, 16, 19, 20, 24, 28], 28))
 
 
 module.exports = {
